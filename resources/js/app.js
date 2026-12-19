@@ -3925,7 +3925,7 @@
     const a = aiCfg();
     return a.enabled && a.model && SY.AI.where(a.baseUrl) !== 'local'
       ? `后台整理已开启：存进去的内容会发到 ${aiHost(a.baseUrl)}`
-      : `${appName()} v0.1 · 数据全部在你自己的电脑上`;
+      : `${appName()} v0.1.0 · 数据全部在你自己的电脑上`;
   }
 
   function aiSettingsHTML() {
