@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>锦囊</title>
+<link rel="icon" href="/icons/appIcon.png">
+<script>
+  /* 主题要在首帧之前定下来，否则深色系统会先闪一下白。
+     localStorage 只是给这几行同步读取用的镜像，真正的选择在 Neutralino storage 的 config 里。
+     模式（存 / 取）也一样：存模式是薄荷绿，取模式是暖纸 + 柿橙，晚了会先闪一下别的颜色。 */
+  (function () {
+    try {
+      var t = localStorage.getItem('shiyi.theme');
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    try {
+      document.documentElement.dataset.mode = localStorage.getItem('shiyi.pane') === 'save' ? 'save' : 'use';
+    } catch (e) { document.documentElement.dataset.mode = 'use'; }
+  })();
+</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar" id="toolbar"></header>
+  <div id="status-slot"></div>
+
+  <div class="app" id="app">
+    <main class="col mid" id="mid" aria-label="条目列表"></main>
+    <section class="col detail" id="detail" aria-label="详情"></section>
+  </div>
+
+  <!-- 存模式：整页只有输入框和「后台整理」队列。内容由 app.js 画（renderSave）。 -->
+  <section class="save-view" id="save-view" aria-label="存一条" hidden></section>
+
+  <div id="overlay-slot"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="sr" id="sr" aria-live="polite"></div>
+
+  <script src="/js/neutralino.js"></script>
+  <script src="/js/vault.js"></script>
+  <script src="/js/pinyin.js"></script>
+  <script src="/js/search.js"></script>
+  <script src="/js/derive.js"></script>
+  <script src="/js/units.js"></script>
+  <script src="/js/ai.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Developer tools' files
+.lite_workspace.lua
+
+# Neutralinojs binaries and builds
+/bin
+/dist
+
+# Neutralinojs client (minified) —— 由 `neu update` 拉取，不进仓库
+neutralino.js
+
+# Neutralinojs related files
+.storage
+*.log
+
+# Neutralino temp / dev harness scratch
+/.tmp
+/.dev/work
+/.dev/seed
+# 真模型测试用的密钥（只在本机，不进仓库）
+/.dev/ai-key.txt
+# 开发时产生的截图和设计草稿（不进仓库）
+/.dev/shots
+/.dev/.dev
+/.dev/design
+
+# 杂项
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
