@@ -1,4 +1,4 @@
-/* 锦囊 · 界面与交互
+/* 锦囊 / Quiver · 界面与交互
    主操作是「找回并复制」，不是浏览。所以搜索常驻、列表只给摘要、
    详情页顶部永远是两个复制按钮。 */
 (function () {
@@ -10,6 +10,33 @@
   const S = SY.Search;
   const esc = S.escapeHTML;
   const $ = (sel, root) => (root || document).querySelector(sel);
+
+  /* ───────── 名字跟着界面语言走 ─────────
+     设置里有个「界面语言」开关，目前只换名字：品牌、窗口标题、导出文件名里的「锦囊」
+     换成「Quiver」，其余文案一个字不动（整套界面做双语是以后的事）。
+     默认中文；配置没读到、或者里面是别的值，也按中文算。 */
+  const APP_NAMES = { zh: '锦囊', en: 'Quiver' };
+  function lang() { return (V.config && V.config.lang) === 'en' ? 'en' : 'zh'; }
+  function appName() { return APP_NAMES[lang()]; }
+
+  /* 切语言只动名字，而且尽量就地换：品牌、窗口标题、横幅、详情里那几句、设置页脚注。
+     不重画浮层（会把刚敲的字冲掉）；正在编辑的详情也不碰，等保存或重开再换。 */
+  async function applyLang() {
+    const name = appName();
+    document.title = name;
+    try { await NL.window.setTitle(name); } catch (e) { /* 替身里没有窗口标题 */ }
+    const brand = document.querySelector('.brand-name');
+    if (brand) brand.textContent = name;
+    renderBanners();
+    if (!state.editing && !state.dirty) renderDetail();
+    if (state.pane === 'save') renderSave();
+    if (state.overlay && state.overlay.type === 'settings') paintAiFoot();
+    document.querySelectorAll('#overlay-slot [data-act="set-lang"]').forEach((b) => {
+      const on = b.dataset.lang === lang();
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
 
   /* ───────── 图标 ───────── */
   const I = {
@@ -1002,7 +1029,7 @@
     if (V.config.vaultMode !== 'docs') actions.push({ label: '改用文档目录', run: () => switchVaultTo('docs') });
     pushBanner({
       key: 'readonly', kind: 'readonly', sticky: true,
-      text: '只读模式：锦囊现在没法保存（库文件夹不可写）。浏览和复制仍然可用。',
+      text: () => `只读模式：${appName()}现在没法保存（库文件夹不可写）。浏览和复制仍然可用。`,
       actions,
     });
   }
@@ -1465,7 +1492,7 @@
     $('#toolbar').innerHTML = `
       <div class="brand">
         <span class="brand-mark">${I.brand}</span>
-        <span class="brand-name">锦囊</span>
+        <span class="brand-name">${esc(appName())}</span>
         <span class="brand-sub" id="vault-hint"></span>
       </div>
       <div class="mode-sw" id="mode-sw" role="radiogroup" aria-label="模式">
@@ -1570,7 +1597,7 @@
     slot.innerHTML = state.banners.map((b) => `
       <div class="banner ${b.kind}" role="status">
         ${b.kind === 'danger' || b.kind === 'warn' ? I.alert : (b.kind === 'readonly' ? I.lock : I.spark)}
-        <span class="b-text">${esc(b.text)}</span>
+        <span class="b-text">${esc(typeof b.text === 'function' ? b.text() : b.text)}</span>
         <span class="b-actions">
           ${(b.actions || []).map((a, i) => `<button class="btn sm" data-act="banner" data-id="${b.id}" data-i="${i}">${esc(a.label)}</button>`).join('')}
           ${b.sticky ? '' : `<button class="btn sm ghost" data-act="banner-close" data-id="${b.id}" aria-label="关闭">${I.x}</button>`}
@@ -2036,7 +2063,7 @@
     ? '库现在是只读的，存不进去。内容还留在框里，先复制走。'
     : (aiOn
       ? '存好之后 AI 会在后台把标题、摘要、标签、提炼稿和分组补上。'
-      : '存好之后锦囊会按本地规则补个大概；想要 AI 在后台整理，去设置里连一个模型。')}</p>
+      : `存好之后${appName()}会按本地规则补个大概；想要 AI 在后台整理，去设置里连一个模型。`)}</p>
       </div>
       <div class="queue" id="cap-queue"></div>
     </div>`;
@@ -2869,7 +2896,7 @@
           ? `<h3>选一条看看</h3><p>在左边列表里点一条，右边就是它的内容。</p>`
           : state.query.trim()
             ? `<h3>没有可显示的条目</h3><p>当前搜索没有结果。换个日常说法试试，或者把搜的词直接存成一条。</p>`
-            : `<h3>这里还是空的</h3><p>看到好提示词，点右上角「存一条」粘进来；或者直接在这个窗口里粘贴，锦囊会原样存好。</p>`;
+            : `<h3>这里还是空的</h3><p>看到好提示词，点右上角「存一条」粘进来；或者直接在这个窗口里粘贴，${appName()}会原样存好。</p>`;
       el.innerHTML = `<div class="empty wide"><div class="ill">${I.file}</div>${hint}</div>`;
       el.classList.remove('has-seg');
       /* 没有条目可看：查找条、命中计数、目录、编辑保护都跟着收掉，
@@ -2970,7 +2997,7 @@
        这里把原因和唯一的出路（改完保存一次）写在最显眼的地方。 */
     const brokenNote = item.broken ? `
       <div class="broken-note">${I.alert}
-        <span>这个文件缺头部（开头那段 <code>---</code> 包起来的字段），所以标题、标签、收藏状态都读不出来，内容本身没丢。在这里改完点「保存」，锦囊会补上头部并把它移回「全部条目」。</span>
+        <span>这个文件缺头部（开头那段 <code>---</code> 包起来的字段），所以标题、标签、收藏状态都读不出来，内容本身没丢。在这里改完点「保存」，${appName()}会补上头部并把它移回「全部条目」。</span>
       </div>` : '';
 
     /* 几万字整篇塞进编辑框会明显卡一下：先问一句，而不是点「编辑」就卡住。
@@ -3114,7 +3141,7 @@
           ? `<span class="vr-val" title="${esc(clipVal)}">${esc(clipVal.length > 40 ? clipVal.slice(0, 40) + '…' : clipVal)}</span>`
           : `<span class="vr-val blank">还没读</span>`}
         <button class="btn sm" data-act="read-clipboard">${I.copy}<span>${clipVal ? '重新读取' : '读取剪贴板'}</span></button>
-        <span class="vr-note">只在你点的时候读，锦囊不会自己去看剪贴板里有什么</span>
+        <span class="vr-note">只在你点的时候读，${appName()}不会自己去看剪贴板里有什么</span>
       </div>` : '';
 
     return `<div class="vars">
@@ -3722,7 +3749,7 @@
     const aiOn = aiReady();
     const hint = V.readOnly ? '' : `<div class="block-hint">${I.spark}<span>粘进来就行，标题、标签、集合都不用填。${aiOn
       ? '存好之后 AI 会在后台把标题、摘要、标签、提炼稿和分组补上。'
-      : '存好之后锦囊会按本地规则补个大概；想要 AI 在后台整理，去设置里连一个模型。'}</span></div>`;
+      : `存好之后${appName()}会按本地规则补个大概；想要 AI 在后台整理，去设置里连一个模型。`}</span></div>`;
 
     return `<div class="overlay" data-act="overlay-bg">
       <div class="modal" role="dialog" aria-label="存一条">
@@ -3898,7 +3925,7 @@
     const a = aiCfg();
     return a.enabled && a.model && SY.AI.where(a.baseUrl) !== 'local'
       ? `后台整理已开启：存进去的内容会发到 ${aiHost(a.baseUrl)}`
-      : '锦囊 v0.1 · 数据全部在你自己的电脑上';
+      : `${appName()} v0.1 · 数据全部在你自己的电脑上`;
   }
 
   function aiSettingsHTML() {
@@ -3977,6 +4004,8 @@
     const theme = V.config.theme || 'system';
     const docsMode = V.config.vaultMode === 'docs';
     const seg = (v, label) => `<button class="btn sm${theme === v ? ' on' : ''}" data-act="set-theme" data-theme="${v}" aria-pressed="${theme === v}">${label}</button>`;
+    const cur = lang();
+    const langSeg = (v, label) => `<button class="btn sm${cur === v ? ' on' : ''}" data-act="set-lang" data-lang="${v}" aria-pressed="${cur === v}">${label}</button>`;
     return `<div class="overlay" data-act="overlay-bg">
       <div class="modal wide" role="dialog" aria-label="设置">
         <div class="m-head"><h3>设置</h3><span class="spacer"></span>
@@ -3987,6 +4016,12 @@
             <div class="s-info"><h4>外观</h4><p>默认跟着系统走，也可以固定成浅色或深色。</p></div>
             <div class="s-act seg" role="group" aria-label="外观">
               ${seg('system', '跟随系统')}${seg('light', '浅色')}${seg('dark', '深色')}
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="s-info"><h4>界面语言</h4><p>目前只换名字：中文叫「锦囊」，English 叫 Quiver。界面其余文案还是中文。</p></div>
+            <div class="s-act seg" role="group" aria-label="界面语言">
+              ${langSeg('zh', '中文')}${langSeg('en', 'English')}
             </div>
           </div>
           <div class="set-row">
@@ -4367,7 +4402,7 @@
             <div class="code">${esc(p)}</div>
           </div>
           <p style="margin:10px 0 0;color:var(--ink-2);font-size:var(--t-sm);line-height:1.7">
-            库就放在锦囊这个程序旁边。如果程序装在系统目录里（比如 Program Files），那里不让写，
+            库就放在${appName()}这个程序旁边。如果程序装在系统目录里（比如 Program Files），那里不让写，
             点「改用文档目录」换到文档下面；程序挪了位置的话，把它挪回去再点「重试」。</p>
         </div>
         <div class="m-foot"><span class="spacer"></span>
@@ -5713,7 +5748,7 @@
   async function exportJSON() {
     try {
       const json = await V.exportJSON();
-      const path = await NL.os.showSaveDialog('导出锦囊', { defaultPath: '锦囊导出.json', forceOverwrite: true });
+      const path = await NL.os.showSaveDialog(`导出${appName()}`, { defaultPath: `${appName()}导出.json`, forceOverwrite: true });
       if (!path) return;
       await NL.filesystem.writeFile(path, json);
       toast('已导出 ' + V.items.length + ' 条');
@@ -5728,7 +5763,7 @@
     if (V.readOnly) { toast('这个库现在是只读的，导入要写文件，先换个能写的文件夹'); return; }
     let picked;
     try {
-      picked = await NL.os.showOpenDialog('导入锦囊', { filters: [{ name: '锦囊导出', extensions: ['json'] }] });
+      picked = await NL.os.showOpenDialog(`导入${appName()}`, { filters: [{ name: `${appName()}导出`, extensions: ['json'] }] });
     } catch (e) { toast('打不开文件选择框：' + (e && e.message || e)); return; }
     const path = Array.isArray(picked) ? picked[0] : picked;
     if (!path) return;
@@ -5741,7 +5776,7 @@
       const why = {
         readonly: '这个库现在是只读的，导入要写文件，先换个能写的文件夹',
         badjson: '这不是一份 JSON 文件——要选的是导出时存下来的那个 .json',
-        notshiyi: '这份 JSON 不是锦囊导出的（里面没有条目列表）',
+        notshiyi: `这份 JSON 不是${appName()}导出的（里面没有条目列表）`,
       }[res && res.reason] || '导入失败';
       toast(why);
       return;
@@ -6213,6 +6248,14 @@
           });
           break;
         }
+        case 'set-lang': {
+          const v = el.dataset.lang === 'en' ? 'en' : 'zh';
+          if (V.config.lang === v) break;
+          V.config.lang = v;
+          await V.saveConfig();
+          await applyLang();
+          break;
+        }
         case 'banner': {
           const b = state.banners.find((x) => x.id === el.dataset.id);
           const a = b && b.actions && b.actions[Number(el.dataset.i)];
@@ -6530,7 +6573,7 @@
       exitApp();
     });
 
-    try { await NL.window.setTitle('锦囊'); } catch (e) { /* ignore */ }
+    try { await NL.window.setTitle(appName()); } catch (e) { /* ignore */ }
     fitWindow();
 
     await V.loadConfig();
@@ -6538,6 +6581,7 @@
     state.aiModels = (V.config.ai && Array.isArray(V.config.ai.models)) ? V.config.ai.models : [];
     state.sortBy = V.config.sortBy || 'relevance';
     applyTheme(V.config.theme);
+    await applyLang();
     if (mqDark && mqDark.addEventListener) {
       mqDark.addEventListener('change', () => { if (!V.config.theme || V.config.theme === 'system') applyTheme('system'); });
     }

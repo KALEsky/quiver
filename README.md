@@ -1,8 +1,9 @@
-# 锦囊
+# 锦囊 Quiver
 
 把散落在聊天窗口、收藏夹、备忘录里的提示词、写法、念头，收进一个**普通文件夹**，需要的时候找得回来。
 
 - 单文件 exe，约 6.2 MB，Windows 10/11，免安装。
+- 中文叫锦囊，英文叫 Quiver。设置 → 界面语言 里切换，界面里的名字跟着换（目前只换名字，其余文案还是中文）。
 - 库就在 exe 旁边的 `锦囊/` 文件夹里，不用选位置。里面是 Markdown + frontmatter：自己能打开看，能 `git init`，能丢进网盘。
 - 默认不联网。只有你自己在设置里打开「自动整理」并填了接口地址，存进去的内容才会发到那个地址；不填就一个字节都不出去。
 
@@ -10,7 +11,7 @@ v0.1（2026-12-19）。桌面端可用；托盘、全局热键、让助手直接
 
 ## 快速开始
 
-1. 运行 `dist/shiyi/shiyi-win_x64.exe`（或按[构建](#构建)自己打一份）。
+1. 运行 `dist/quiver/quiver-win_x64.exe`（或按[构建](#构建)自己打一份）。
 2. 第一次打开会自动在 exe 旁边建库，不用选文件夹。库是空的时，列表里有「先放 3 条示例看看」。
 3. 顶栏左边是「存 / 取」两个模式，右边永远有「存一条」。
 
@@ -80,7 +81,7 @@ exe 旁边写不进去时（装在 Program Files、只读盘），界面会挂�
 
 ## 设置里有什么
 
-自动整理（接口地址 / 模型 / 密钥 / 记住密钥 / 保存 / 测试连接 / 把没整理过的重排一遍）、外观、库位置、本地使用统计、导出与导入。
+自动整理（接口地址 / 模型 / 密钥 / 记住密钥 / 保存 / 测试连接 / 把没整理过的重排一遍）、外观、界面语言、库位置、本地使用统计、导出与导入。
 
 ## 构建
 
@@ -89,12 +90,12 @@ exe 旁边写不进去时（装在 Program Files、只读盘），界面会挂�
 ```bash
 npm i -g @neutralinojs/neu      # 不装全局也行，后面都换成 npx @neutralinojs/neu
 neu update                      # 拉二进制和 resources/js/neutralino.js（都在 .gitignore 里）
-neu build --embed-resources     # 产出 dist/shiyi/shiyi-win_x64.exe
+neu build --embed-resources     # 产出 dist/quiver/quiver-win_x64.exe
 ```
 
 仓库里没有 package.json，构建不依赖任何 npm 包。验证过的一套：Node v24 + CLI 11.8.0 + 二进制 6.11.0。
 
-产物仍然叫 `dist/shiyi/shiyi-win_x64.exe`：`binaryName` 从改名那天起就没动过，为的是老用户换新 exe 之后，库还在原来那个位置。
+产物是 `dist/quiver/quiver-win_x64.exe`（`binaryName` 改成了 `quiver`）。exe 换了名字，库不用搬家：旧名字的库文件夹照样认（见上面「库在哪、里面是什么」）。
 
 ## 本地调试（不打包）
 
@@ -143,4 +144,8 @@ node .dev/server.mjs            # http://127.0.0.1:5173
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+AGPL-3.0，全文见 [LICENSE](LICENSE)。Copyright (c) 2026 Quiver contributors.
+
+- 你可以自由地使用、修改、再分发，也可以商用；但只要分发，或者把它做成网络服务，就必须以同样的 AGPL-3.0 公开完整源码，并保留这里的版权与许可声明。
+- AGPL 允许别人 fork 和改名，所以改了再发布时请换一个名字，并保留本项目的出处——协议管的是「必须开源、必须署名」，不是「不许别人动手改」。
+- 字体是另一回事：`resources/fonts/` 里的思源宋体子集按 SIL OFL 1.1 授权，许可全文在 `resources/fonts/OFL.txt`，不受本仓库代码协议影响。

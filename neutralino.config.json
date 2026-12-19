@@ -45,7 +45,7 @@
     }
   },
   "cli": {
-    "binaryName": "shiyi",
+    "binaryName": "quiver",
     "resourcesPath": "/resources/",
     "extensionsPath": "/extensions/",
     "clientLibrary": "/resources/js/neutralino.js",
