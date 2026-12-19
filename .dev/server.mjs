@@ -14,9 +14,9 @@ import { buildSeed, SEED_DIR } from './seed.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const RESOURCES = path.join(ROOT, 'resources');
-/* SHIYI_DEV_WORK 可把临时库挪到别处，好让自检脚本和正在用的开发服务并存 */
-const WORK = process.env.SHIYI_DEV_WORK
-  ? path.resolve(process.env.SHIYI_DEV_WORK)
+/* QUIVER_DEV_WORK 可把临时库挪到别处，好让自检脚本和正在用的开发服务并存 */
+const WORK = process.env.QUIVER_DEV_WORK
+  ? path.resolve(process.env.QUIVER_DEV_WORK)
   : path.join(HERE, 'work');
 const PORT = Number(process.env.PORT) || 5173;
 
@@ -441,7 +441,7 @@ const server = http.createServer(async (req, res) => {
 ensureWork();
 watchWork();
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`shiyi dev harness  http://127.0.0.1:${PORT}/`);
+  console.log(`quiver dev harness  http://127.0.0.1:${PORT}/`);
   console.log(`  库     -> ${MOUNTS[0].r}（exe 旁边，NL_PATH=/app）`);
   console.log(`  文档   -> ${MOUNTS[2].r}`);
   console.log(`  配置   -> ${MOUNTS[3].r}（偏好写在这里，跨刷新留着）`);

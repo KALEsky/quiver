@@ -125,7 +125,7 @@ function keyInfo(combo) {
   throw new Error('不认识的键：' + last);
 }
 
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'shiyi-shot-'));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'quiver-shot-'));
 const chrome = spawn(findChrome(), [
   '--headless=new',
   '--remote-debugging-port=0',

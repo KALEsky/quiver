@@ -16,13 +16,13 @@
    正文用 Medium（500）：宋体在屏幕上 Regular 偏细，长时间读容易发虚；
    标题用 SemiBold（600），不靠浏览器合成粗体。 */
 @font-face {
-  font-family: "Shiyi Serif";
-  src: url("/fonts/shiyi-serif-500.woff2") format("woff2");
+  font-family: "Quiver Serif";
+  src: url("/fonts/quiver-serif-500.woff2") format("woff2");
   font-weight: 500; font-style: normal; font-display: block;
 }
 @font-face {
-  font-family: "Shiyi Serif";
-  src: url("/fonts/shiyi-serif-600.woff2") format("woff2");
+  font-family: "Quiver Serif";
+  src: url("/fonts/quiver-serif-600.woff2") format("woff2");
   font-weight: 600; font-style: normal; font-display: block;
 }
 
@@ -78,7 +78,7 @@
   --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei",
           "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", sans-serif;
   --font-mono: "Cascadia Mono", "Consolas", "Sarasa Mono SC", "Microsoft YaHei Mono", monospace;
-  --font-serif: "Shiyi Serif", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-serif: "Quiver Serif", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
 
   /* 字号只有这六档。唯一的例外是「按所在字号缩放」（正文里的标题、行内代码）。 */
   --t-xs: 12.5px;

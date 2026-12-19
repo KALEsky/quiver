@@ -7,7 +7,7 @@ const kws = (args[1] || '').split(',').map((s) => s.trim().toLowerCase()).filter
 const maxI = args.indexOf('--max');
 const max = maxI >= 0 ? Number(args[maxI + 1]) || 12 : 12;
 
-const UA = { 'user-agent': 'shiyi-research/0.1 (local one-off verification)', 'accept-language': 'en' };
+const UA = { 'user-agent': 'quiver-research/0.1 (local one-off verification)', 'accept-language': 'en' };
 let r;
 try {
   r = await fetch(url, { headers: UA, redirect: 'follow' });

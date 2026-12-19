@@ -1,4 +1,4 @@
-/* 可重复运行的自检：起一个隔离的 server.mjs 实例（独立 PORT + SHIYI_DEV_WORK 临时目录），
+/* 可重复运行的自检：起一个隔离的 server.mjs 实例（独立 PORT + QUIVER_DEV_WORK 临时目录），
    验证「重置临时库之后文件监听不再失控」：空闲、连点重置、外部改文件、只读、CPU 占用。
    全在后台跑，失败退出码非 0；结束时关掉服务进程并删掉临时目录。
 
@@ -14,7 +14,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SERVER = path.join(HERE, 'server.mjs');
 const PORT = Number(process.env.PORT) || 6001;
 const BASE = `http://127.0.0.1:${PORT}`;
-const TMP_WORK = path.join(os.tmpdir(), 'shiyi-watch-check-' + process.pid);
+const TMP_WORK = path.join(os.tmpdir(), 'quiver-watch-check-' + process.pid);
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -107,7 +107,7 @@ async function main() {
   fs.rmSync(TMP_WORK, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   child = spawn(process.execPath, [SERVER], {
     cwd: path.resolve(HERE, '..'),
-    env: { ...process.env, PORT: String(PORT), SHIYI_DEV_WORK: TMP_WORK },
+    env: { ...process.env, PORT: String(PORT), QUIVER_DEV_WORK: TMP_WORK },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   child.stdout.on('data', (b) => { serverLog += b.toString('utf8'); });
