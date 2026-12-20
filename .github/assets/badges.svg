@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="28" viewBox="0 0 670 28" role="img" aria-label="v0.1.0 · Windows 10/11 · 单文件 6.2 MB · 本地优先，默认不联网 · AGPL-3.0">
+  <title>锦囊 Quiver：v0.1.0 · Windows 10/11 · 单文件 6.2 MB · 本地优先，默认不联网 · AGPL-3.0</title>
+  <g font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="600">
+    <g>
+      <rect x="0.5" y="0.5" width="71" height="27" rx="14" fill="#C2451A" stroke="#C2451A"/>
+      
+      <text x="36" y="14.5" text-anchor="middle" dominant-baseline="central" fill="#FFFDF9">v0.1.0</text>
+    </g>
+    <g>
+      <rect x="82.5" y="0.5" width="138" height="27" rx="14" fill="#FFFDF9" stroke="#DCD3C5"/>
+      <circle cx="99" cy="14" r="3.5" fill="#C2451A"/>
+      <text x="159.5" y="14.5" text-anchor="middle" dominant-baseline="central" fill="#5F574E">Windows 10/11</text>
+    </g>
+    <g>
+      <rect x="231.5" y="0.5" width="133" height="27" rx="14" fill="#FFFDF9" stroke="#DCD3C5"/>
+      <circle cx="248" cy="14" r="3.5" fill="#C2451A"/>
+      <text x="306" y="14.5" text-anchor="middle" dominant-baseline="central" fill="#5F574E">单文件 6.2 MB</text>
+    </g>
+    <g>
+      <rect x="375.5" y="0.5" width="182" height="27" rx="14" fill="#E6F6F0" stroke="#BFE6D8"/>
+      <circle cx="392" cy="14" r="3.5" fill="#2FBF92"/>
+      <text x="474.5" y="14.5" text-anchor="middle" dominant-baseline="central" fill="#1E6B53">本地优先 · 默认不联网</text>
+    </g>
+    <g>
+      <rect x="568.5" y="0.5" width="101" height="27" rx="14" fill="#FFFDF9" stroke="#DCD3C5"/>
+      <circle cx="585" cy="14" r="3.5" fill="#C2451A"/>
+      <text x="627" y="14.5" text-anchor="middle" dominant-baseline="central" fill="#5F574E">AGPL-3.0</text>
+    </g>
+  </g>
+</svg>
